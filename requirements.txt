@@ -1,0 +1,6 @@
+pyyaml
+pytest
+typer
+python-dotenv
+fastapi
+# add google-api-python-client etc. when implementing real integrations

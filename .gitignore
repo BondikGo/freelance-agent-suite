@@ -1,0 +1,11 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# credentials and env
+credentials/
+.env
+
+# state database
+agent_state.db

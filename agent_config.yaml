@@ -1,0 +1,51 @@
+# agent_config.yaml
+# Configuration for the freelance AI agent.
+
+agent:
+  name: job_hunter_agent
+  description: "Scan marketplaces, match jobs to profile, generate proposals, optionally send via Gmail."
+  owner: "client_name_here"
+  profile:
+    skills: ["video editing", "shorts", "color grading"]
+    languages: ["ru", "en"]
+    rate_per_hour: 20
+    preferred_platforms: ["upwork", "telegram"]
+  sources:
+    upwork:
+      enabled: true
+      api_key: "ENV:UPWORK_KEY_OR_STUB"
+      query_templates:
+        - "video editing short ads {tags}"
+    telegram:
+      enabled: true
+      channel_list: ["@remote_jobs", "@freelance_jobs"]
+      fetch_method: "scrape" # or "api"
+    csv:
+      enabled: true
+      path: "./data/jobs_sample.csv"
+  pipeline:
+    fetch_limit: 50
+    dedupe_window_days: 7
+    score_weights:
+      match_skills: 0.5
+      budget_fit: 0.2
+      client_rating: 0.2
+      deadline_fit: 0.1
+    human_in_loop: true
+    auto_send: false
+  integrations:
+    gmail:
+      enabled: false
+      credentials: "ENV:GMAIL_CRED_PATH"
+    google_sheets:
+      enabled: true
+      sheet_id: "ENV:GSHEET_ID"
+  logging:
+    db: "./data/agent_state.sqlite"
+    level: INFO
+  limits:
+    daily_queries: 100
+    monthly_api_budget_usd: 50
+security:
+  require_consent: true
+  store_proposals_encrypted: true
